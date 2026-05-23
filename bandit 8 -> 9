@@ -1,0 +1,11 @@
+# Bandit Level 8 → Level 9
+
+## Goal
+The password for the next level is stored in the file data.txt and is the only line of text that occurs only once
+
+## Commands Used
+sort
+uniq
+
+#Explanation
+First, use `sort` to sort all 10 words so that identical words come together. Then pipe the sorted output to `uniq -c`, which counts the occurrences of each word. By checking the counts, the word that appears only once (count = 1) can be identified as the unique word among the similar words.
