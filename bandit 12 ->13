@@ -1,0 +1,32 @@
+# Bandit Level 10 → Level 11 (the most hectic level i solved)
+
+## Goal
+The password for the next level is stored in the file data.txt, which is a hexdump of a file that has been repeatedly compressed.
+
+## Commands Used
+mktemp
+cp
+xxd
+file
+gunzip
+bunzip2
+tar
+
+#Explanation
+create a temporary directory using 'mktemp -d' in tmp directory.
+copy the data.txt to the newly created directory.
+Convert the hexadecimal representation back to binary with command 'xxd -r data.txt > compfile'
+Identify file type by using 'file <filename>' here (file compfile.txt)  to check the compression type.
+Now according to compression decompress the files.
+
+Decompress Gzip: If the file is identified as gzip compressed, rename and decompress it 'mv compfile compfile.gz' 
+and then the command 'gunzip compfile.gz' to unzip it.
+
+Decompress Bzip2: If the file is identified as bzip2 compressed, rename and decompress it: mv 'compfile compfile.bz2' 
+and then the command 'bunzip2 ccompfile.bz2' to unzip it.
+
+Extract Tar: If the file is identified as a tar archive, extract it with 'mv compfile compfile.tar' 
+and then extract it with 'tar -xf compfile.tar'.Here -x flag specifies the extract operation, 
+while -f indicates that the next argument is the file name of the archive.
+
+Decompress the files till you get the file type as ASCII.
