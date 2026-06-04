@@ -1,0 +1,20 @@
+# Bandit Level 13 → Level 14 (the game is getting tough now)
+
+## Goal
+The password for the next level is stored in /etc/bandit_pass/bandit14 and can only be read by user bandit14.
+
+## Commands Used
+ls
+nano
+chmod
+ssh
+cat
+
+#Explanation
+For this level, you don’t get the next password, but you get a private SSH key that can be used to log into the next level.
+
+Log in to level by using bandit13 id and password found in previous level. Here you will see a file name sshkey.private copy its content from there and create
+a new file in your system eg sshkey.
+Now change the permission by chmod 700 so root user has all permission to read write execute.
+Then use command ssh -i sshkey bandit14@bandit.labs.overthewire.org -p 2220.
+Here ssh -i helps to login using private key rather than password then open file whose path is /etc/bandit_pass/bandit14 to get the password .
